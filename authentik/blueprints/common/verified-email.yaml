@@ -1,0 +1,18 @@
+version: 1
+metadata:
+  name: common - verified email
+  labels:
+    blueprints.goauthentik.io/description: "Email scope declared as verified"
+
+entries:
+  - model: authentik_providers_oauth2.scopemapping
+    state: present
+    identifiers:
+      name: verified email
+    attrs:
+      scope_name: email
+      expression: |
+        return {
+            "email": request.user.email,
+            "email_verified": True,
+        }

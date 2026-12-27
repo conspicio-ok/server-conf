@@ -12,6 +12,13 @@ entries:
         name: common - admin
       required: true
 
+  # Use the common - verified email blueprint
+  - model: authentik_blueprints.metaapplyblueprint
+    attrs:
+      identifiers:
+        name: common - verified email
+      required: true
+
   # Create droppedneedle group
   - model: authentik_core.group
     id: droppedneedle-grp
@@ -32,10 +39,10 @@ entries:
       client_id: droppedneedle
       redirect_uris:
         - matching_mode: strict
-          url: https://music.final.domain.name/api/v1/auth/oidc/callback
+          url: https://music.final.domain.name/api/v3/auth/oidc/callback
       property_mappings:
         - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-openid]]
-        - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-email]]
+        - !Find [authentik_providers_oauth2.scopemapping, [name, verified email]]
         - !Find [authentik_providers_oauth2.scopemapping, [managed, goauthentik.io/providers/oauth2/scope-profile]]
       signing_key: !Find [authentik_crypto.certificatekeypair, [name, authentik Self-signed Certificate]]
       authorization_flow: !Find [authentik_flows.flow, [slug, default-provider-authorization-implicit-consent]]
