@@ -38,5 +38,6 @@ entries:
       meta_icon: https://homarr.dev/img/logo.svg
       provider: !KeyOf homarr-provider
       meta_launch_url: https://home.final.domain.name
+      open_in_new_tab: true
       group: Basic
 

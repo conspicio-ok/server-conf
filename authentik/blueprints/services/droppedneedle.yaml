@@ -59,6 +59,7 @@ entries:
       meta_icon: https://raw.githubusercontent.com/DroppedNeedle/DroppedNeedle/refs/heads/main/Images/logo_icon.png
       provider: !KeyOf droppedneedle-provider
       meta_launch_url: https://music.final.domain.name
+      open_in_new_tab: true
       policy_engine_mode: any
       group: Media
 

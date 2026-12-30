@@ -52,6 +52,7 @@ entries:
       meta_icon: https://cdn.jsdelivr.net/gh/selfhst/icons/png/homelable.png
       provider: !KeyOf homelable-provider
       meta_launch_url: https://blueprint.final.domain.name
+      open_in_new_tab: true
       policy_engine_mode: any
       group: Server
 
